@@ -8,10 +8,10 @@ services:
       - media_volume:/app/media
     environment:
       - DEBUG=False
-      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:-card-ai-super-secret-key-prod-2026}
+      - DJANGO_SECRET_KEY=${DJANGO_SECRET_KEY:?DJANGO_SECRET_KEY must be set in .env}
       - ALLOWED_HOSTS=${ALLOWED_HOSTS:-*}
       - CSRF_TRUSTED_ORIGINS=${CSRF_TRUSTED_ORIGINS:-}
-      - API_SECRET_KEY=${API_SECRET_KEY:-card_sec_9a7d3e5f1b2c4d8e0f6a5b4c3d2e1f0a}
+      - API_SECRET_KEY=${API_SECRET_KEY:?API_SECRET_KEY must be set in .env}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - GOOGLE_VISION_API_KEY=${GOOGLE_VISION_API_KEY:-}

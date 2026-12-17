@@ -46,5 +46,5 @@ class HasAPIKey(BasePermission):
             # Constant-time comparison to prevent timing attacks
             return hmac.compare_digest(str(provided_key).strip(), str(expected_key).strip())
 
-        # If no expected key is configured in settings/env, require header to be present
-        return provided_key is not None
+        # No key configured on the server: deny everything rather than accept any key
+        return False

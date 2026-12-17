@@ -151,7 +151,9 @@ OPENAI_API_KEY = os.getenv('OPENAI_API_KEY', '')
 AI_CONFIG_FILE = BASE_DIR / 'ai_config.json'
 
 # API Authentication Secret Key
-API_SECRET_KEY = os.getenv('API_SECRET_KEY', 'card_sec_9a7d3e5f1b2c4d8e0f6a5b4c3d2e1f0a')
+API_SECRET_KEY = os.getenv('API_SECRET_KEY', '')
+if not API_SECRET_KEY and not DEBUG:
+    raise ValueError("API_SECRET_KEY environment variable is required in production (DEBUG=False).")
 
 # Structured Production Logging
 LOGGING = {
